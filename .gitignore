@@ -23,12 +23,12 @@ venv.bak/
 # Streamlit
 .streamlit/
 
-# Data files (if sensitive)
-*.xlsx
-*.xls
-*.csv
-# Uncomment the line below if you want to exclude all CSV files
-# *.csv
+# Data files (keep generated CSV but exclude raw data)
+export_marseille_outdoor_experiences_archive_2024.xlsx
+SEB ANALYSE COURSE - sheet1.csv
+
+# Streamlit secrets
+secrets.toml
 
 # IDE
 .vscode/

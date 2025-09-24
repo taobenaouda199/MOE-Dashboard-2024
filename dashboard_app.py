@@ -11,7 +11,17 @@ import plotly.graph_objects as go
 import plotly.io as pio
 import urllib.request
 
-st.set_page_config(page_title="MOE Dashboard 2024", layout="wide")
+st.set_page_config(
+    page_title="MOE Dashboard 2024",
+    page_icon="🏃‍♂️",
+    layout="wide",
+    initial_sidebar_state="expanded",
+    menu_items={
+        'Get Help': 'https://www.marseilleoutdoorexperiences.fr',
+        'Report a bug': None,
+        'About': "# MOE Dashboard 2024\nAnalyses des inscriptions et participations MOE 2024"
+    }
+)
 
 # ---- THEME (dark with pink accent) ----
 PRIMARY_PINK = "#f6b3d8"
@@ -153,10 +163,24 @@ def load_data():
     logit_parcours_path = os.path.join("out", "logit_parcours21_coefs.csv")
     logit_presence_path = os.path.join("out", "logit_presence_coefs.csv")
 
-    with open(kpis_path, "r", encoding="utf-8") as f:
-        kpis = json.load(f)
+    try:
+        with open(kpis_path, "r", encoding="utf-8") as f:
+            kpis = json.load(f)
+    except FileNotFoundError:
+        st.error(f"Fichier KPIs non trouvé : {kpis_path}")
+        st.stop()
+    except Exception as e:
+        st.error(f"Erreur lors du chargement des KPIs : {e}")
+        st.stop()
 
-    df = pd.read_csv(slim_path, dtype=str)
+    try:
+        df = pd.read_csv(slim_path, dtype=str)
+    except FileNotFoundError:
+        st.error(f"Fichier de données non trouvé : {slim_path}")
+        st.stop()
+    except Exception as e:
+        st.error(f"Erreur lors du chargement des données : {e}")
+        st.stop()
     # Parse dates and numeric fields
     for c in ["date_inscription"]:
         if c in df:
